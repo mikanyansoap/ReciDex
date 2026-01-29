@@ -1,0 +1,504 @@
+/* 1. Global Reset & Variables */
+:root {
+    /* Main Brand Colors */
+    --main-color: #ff6f61;        /* Coral */
+    --darker-main-color: #e04f41; /* Darker Coral (Hover) */
+    --deep-red-hover: #9a301b;    /* Deep Red (Active/Nav Hover) */
+    
+    /* Neutrals & Backgrounds */
+    --body-bg: #f4f4f9;           /* Light Grey Background */
+    --white: #ffffff;
+    --black: #000000;
+    --border-color: #d1d5db;      /* Light Gray Border */
+    --img-placeholder: #e0e0e0;   /* Gray for empty images */
+    --bg-gray-hover: #f3f4f6;     /* Very light gray for dropdown hovers */
+    
+    /* Text Colors */
+    --text-color: #333333;        /* Main Dark Text */
+    --text-form: #374151;         /* Form Labels */
+    --text-secondary: #666666;    /* Paragraph/Description Text */
+    --text-muted: #888888;        /* Placeholder/Muted Text */
+    --text-light-gray: #6b7280;   /* Icons/Subtext */
+    
+    /* Shadows & Overlays */
+    --modal-overlay: rgba(0, 0, 0, 0.425);
+    --focus-glow: rgba(255, 111, 97, 0.2);
+    --shadow-light: rgba(0, 0, 0, 0.1);
+    --shadow-medium: rgba(0, 0, 0, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--body-bg);
+    color: var(--text-color);
+}
+
+/* 2. Navigation Styling */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--main-color);
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 5px var(--shadow-light);
+}
+
+.nav-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--white);
+}
+
+/* Search Bar Styling */
+.right-nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* This div now acts as the visual "white pill" box */
+.search-box-wrapper {
+    background-color: var(--white);
+    border-radius: 50px;
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    width: 280px;
+    box-shadow: inset 0 1px 3px var(--shadow-light);
+}
+
+/* The actual input is transparent */
+input.search-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 8px 15px;
+    flex-grow: 1;
+    font-size: 0.9rem;
+    border-radius: 50px;
+}
+
+/* The circular search button */
+.search-btn-circle {
+    width: 32px;
+    height: 32px;
+    background-color: var(--main-color);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.search-btn-circle:hover {
+    background-color: var(--darker-main-color);
+}
+
+/* Add Icon Button Styling */
+.navIcoBtn {
+    padding: 10px 15px;
+    background-color: var(--white);
+    border: none;
+    border-radius: 45%;
+}
+
+.navIcoBtn i {
+    color: var(--main-color);
+}
+
+.navIcoBtn:hover {
+    background-color: var(--deep-red-hover);
+    cursor: pointer;
+    transition: 0.3s;
+    color: var(--white);
+}
+
+/* 3. Main Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* 4. Filter/Type Section */
+.type {
+    margin-bottom: 2rem;
+    padding: 10px;
+    background-color: var(--white);
+    border-radius: 8px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* 5. Recipe Grid System */
+.recipe-div-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+    gap: 2rem;
+    padding: 1rem 0;
+}
+
+/* Individual Recipe Card */
+.recipe-div {
+    width: 100%;
+    max-width: 280px;
+    height: 300px;
+    background-color: var(--white);
+    border-radius: 15px;
+    box-shadow: 0 4px 6px var(--shadow-light);
+    transition: transform 0.2s;
+    cursor: pointer;
+    overflow: hidden; 
+    margin: 0 auto; 
+    display: flex;
+    flex-direction: column;
+}
+
+.recipe-div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 12px var(--shadow-medium);
+}
+
+/* --- RECIPE TEXT CONTENT --- */
+.recipe-content h3 {
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+.recipe-content p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+/* Image Slot */
+.recipe-img {
+    height: 60%;
+    width: 100%;
+    background-color: var(--img-placeholder);
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Content Slot */
+.recipe-content {
+    height: 40%;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.no-recipes-message {
+    display: hidden;
+    visibility: hidden;
+}
+
+/* Modal Overlay */
+.addRecipe-Modal-Container {
+    background-color: var(--modal-overlay);
+    position: absolute;
+    height: 100%;
+    width: 100%;
+}
+
+/* --- FORM STYLING --- */
+
+.form-group {
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-form);
+    margin-bottom: 0.25rem;
+}
+
+/* Inputs & Textareas */
+.form-input, .form-textarea {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    outline: none;
+    background-color: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Focus State */
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: var(--main-color);
+    box-shadow: 0 0 0 3px var(--focus-glow); 
+}
+
+/* Difficulty Select Box */
+.select-wrapper {
+    position: relative;
+}
+
+.form-select {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    appearance: none;
+    background-color: var(--white);
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.select-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--text-light-gray);
+    font-size: 0.75rem;
+}
+
+/* Tags Dropdown Button */
+.tags-dropdown-btn {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.placeholder-text {
+    color: var(--text-light-gray);
+}
+
+.tiny-icon {
+    font-size: 0.75rem;
+    color: var(--text-light-gray);
+}
+
+/* Tags Menu List */
+.tags-menu {
+    position: absolute;
+    z-index: 50;
+    width: 100%;
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    margin-top: 4px;
+    border-radius: 6px;
+    box-shadow: 0 4px 6px var(--shadow-light);
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+/* Individual Tag Options */
+.tag-option {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.tag-option:hover {
+    background-color: var(--bg-gray-hover);
+}
+
+.tag-checkbox {
+    margin-right: 0.5rem;
+    accent-color: var(--main-color);
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Submit Button */
+.btn-submit {
+    width: 100%;
+    background-color: var(--main-color);
+    color: var(--white);
+    font-weight: bold;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 0.5rem;
+}
+
+.btn-submit:hover {
+    background-color: var(--darker-main-color);
+}
+
+/* Ingredient Button */
+.addIngredientBtn {
+    margin-left: 10px;
+    padding: 8px 12px;
+    background-color: var(--main-color);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.addIngredientBtn:hover {
+    background-color: var(--darker-main-color);
+}
+
+.addIngredientBtn:active {
+    background-color: var(--main-color);
+    scale: 0.95;
+}
+
+/* --- INGREDIENT LIST STYLING --- */
+
+/* Ingredient List Wrapper (The <ul>) */
+.ingredient-item {
+    list-style-type: none;
+    font-size: 0.95rem;
+    display: flex;
+    flex-wrap: wrap; /* Allows items to drop to the next line */
+    gap: 8px;        /* Adds even space between all items */
+    margin-top: 0.5rem;
+    padding: 0;
+}
+
+/* Individual Ingredient Chips (The <li>) */
+.ingredient-item li {
+    border: 1px solid var(--text-muted);
+    background-color: var(--white);
+    color: var(--text-color);
+    max-width: 100%;
+    padding: 4px 10px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    font-size: 0.75rem;
+}
+
+/* The 'X' icon inside the ingredient */
+.ingredient-item li a {
+    cursor: pointer;
+    color: var(--text-light-gray);
+    display: flex;
+    align-items: center;
+    transition: color 0.2s;
+}
+
+.ingredient-item li a:hover {
+    color: var(--darker-main-color);
+}
+
+.ingredient-list{
+    max-height: 70px;
+    overflow-y: auto;
+}
+
+#addRecipeForm{
+    display: flex;
+    gap: 20px;
+}
+
+.view-recipe-content-side{
+    padding: 20px;
+    width: 600px;
+    height: 350px;
+    overflow-y: auto;
+}
+.view-recipe-details ul li{
+    margin-bottom: 8px;
+    list-style: none;
+}
+
+.timer-btn{
+    background-color: var(--main-color);
+    color: var(--white);
+    border: none;
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+/* 1. The Container (Aligns Timer and Button side-by-side) */
+.timer-container {
+    display: flex;           /* Makes them sit next to each other */
+    align-items: center;     /* Centers them vertically */
+    gap: 12px;              /* Adds space between the number and button */
+    margin-top: 10px;
+    padding: 10px;
+    background-color: var(--bg-gray-hover); /* Optional: light background box */
+    border-radius: 8px;
+    width: fit-content;      /* Wraps tightly around the content */
+}
+
+/* 2. The Timer Numbers */
+#timer {
+    font-size: 1.5rem;       /* Make numbers big and readable */
+    font-weight: bold;
+    color: var(--text-color);
+    font-family: monospace;  /* Looks like a digital clock */
+}
+
+/* 3. The Button (Your code + refinements) */
+.timer-btn {
+    background-color: var(--main-color);
+    color: var(--white);
+    border: none;
+    padding: 8px 14px;      
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    display: flex;           /* Centers the icon inside the button */
+    align-items: center;
+    justify-content: center;
+}
+
+.timer-btn:hover {
+    background-color: var(--darker-main-color);
+}
+
+.timer-btn:active {
+    transform: scale(0.95);  /* Small click animation */
+}
+.tag-badge {
+    display: inline-block;
+    background-color: var(--main-color);
+    color: var(--white);
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.70rem;
+    margin-top: 2px;
+}
+
+/* Utility */
+.hidden {
+    display: none !important;
+}

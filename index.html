@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>ReciDéx</title>
+        <link rel="stylesheet" href="../files/pages/css/index.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="../files/pages/js/index.js" defer></script>
+    </head>
+
+    <body>
+        <!--NAVIGATION-->
+        <nav>
+            <span class="nav-title">ReciDéx</span>
+    
+            <div class="right-nav">
+                <div class="search-box-wrapper">
+                    <input type="text" placeholder="Search recipes..." class="search-input">
+                    <button class="search-btn-circle">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+
+                <button class="nav nav-bar navIcoBtn" id="addRecipe"> 
+                    <i class="fa-solid fa-plus"></i> 
+                </button>
+            </div>
+        </nav>
+
+        <!--BODY-->
+        <section class="container">
+            <div class="hero-text text-center mb-6">
+                <h1 class="text-4xl font-bold mb-2">Ano hanap ni madam today?</h1>
+            </div>
+
+            <div>    
+                <div class="hero flex items-center justify-between filtering-menu-container mb-6">
+                    <div class="relative inline-block text-left filtering-menu-content">
+                        <button onclick="toggleFilter()" id="filter-btn" type="button" class="inline-flex justify-center w-full rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none">
+                            Filter & Sort
+                            <i class="fa-solid fa-chevron-down ml-2 mt-1 text-xs"></i>
+                        </button>
+
+                        <div id="filter-menu" class="hidden absolute left-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-50 overflow-hidden">
+                            <div id="type-container" class="p-4 border-b border-gray-200">
+                                <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Type</h3>
+                            </div>
+                        
+                            <div id="flavor-container" class="p-4 border-b border-gray-200">
+                                <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Flavor</h3>
+                            </div>
+
+                            <div id="sort-container" class="p-4">
+                                <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Sort By</h3>
+                            </div>
+
+                            <div class="bg-gray-50 p-3 text-right">
+                                <button class="text-xs font-bold text-indigo-600 hover:text-indigo-800" id="apply">APPLY</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="type"></div>
+                </div>
+
+                <!--food div REMOVE HIDDEN!!!1-->
+                <div class="recipe-div-container" id="recipe-div-container">
+
+
+
+                  <!--  <div class="recipe-div relative">
+                        <button class="absolute top-3 right-3 navIcoBtn" id="editRecipe"> 
+                            <i class="fa-solid fa-pencil"></i>
+                        </button>
+
+                        <div class="recipe-img">
+                            <img src="https://upload.wikimedia.org/wikipedia/en/1/13/The_Lorax_film_poster.jpg" alt="The Lorax" class="card-image"> 
+                        </div>
+
+                        <div class="recipe-content">
+                            <h3>Lorax's Truffula Pasta</h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. I speak for the trees, and the trees say this pasta is delicious.</p>
+                        </div>
+                    </div> -->
+
+
+
+
+                </div>
+
+                <!--NO RECIPES MESSAGE-->
+                <div class="no-recipes-message text-center text-gray-500 mt-10" id="no-recipes-message">
+                    <p>No recipes found. Skill issue bruh</p>
+                </div>
+
+                <!--ADD RECIPE MODAL-->
+                <div id="addRecipeModal" class="addRecipe-Modal-Container fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden"> 
+                    <div class="bg-white rounded-lg shadow-xl w-11/12 max-w-4xl p-6 relative">
+                        <button id="closeModalBtn" class="absolute top-3 right-3 text-gray-500 hover:text-red-500">
+                            <i class="fa-solid fa-xmark text-xl"></i>
+                        </button>
+
+                        <h2 class="text-2xl font-bold mb-4 text-gray-800 text-center">Add New Recipe</h2>
+                        
+                        <form id="addRecipeForm" class="recipe-form relative flex flex-col gap-6">
+                            <div class="form-left-right flex-1 flex flex-col gap-4 md:flex-row">
+                                <div class="left-form flex-1">
+                                    <div class="form-group">
+                                        <label class="form-label">Recipe Name</label>
+                                        <input type="text" class="form-input" placeholder="e.g. Adobo" id="recipeName">
+                                    </div>
+
+                                    <div class="form-group ingredients-list"> 
+                                        <label for="ingredientInput" class="form-label" >Ingredient:</label>
+                                        <div class="form-group-input flex gap-2">
+                                            <input 
+                                            type="text" 
+                                            id="ingredientInput" 
+                                            class="form-input" 
+                                            placeholder="Chicken, Garlic..." 
+                                            >
+                                            <button type="button" id="addIngredientBtn" class="addIngredientBtn">Add</button>
+                                        </div>
+                                        
+                                        <div class="ingredient-list mt-2">
+                                            <ul id="ingredientList" class="list-disc pl-5 ingredient-item">
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Type</label>
+                                        <div class="select-wrapper" id="CookingMethod">
+                                            <select class="form-select" id="typeSelect">
+                                                <option value="" disabled selected hidden>Select Cooking Type...</option>
+                                                <option value="bake" id="bakingMethod">Oven Bake</option>
+                                                <option value="fry">Pan Fry</option>
+                                                <option value="stir">Stir Fry</option>
+                                                <option value="boil">Boil</option>
+                                            </select>
+                                            <i class="fa-solid fa-chevron-down select-icon"></i>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Tags</label>
+                                        <button type="button" onclick="toggleTags()" class="tags-dropdown-btn">
+                                            <span class="placeholder-text">Select tags...</span>
+                                            <i class="fa-solid fa-chevron-down tiny-icon"></i>
+                                        </button>
+
+                                        <div id="tag-dropdown-menu" class="hidden absolute z-10 w-64 bg-white border border-gray-300 mt-1 rounded shadow-lg p-2 grid grid-cols-2 gap-2">
+                                            <label class="flex items-center px-2 py-2 hover:bg-gray-100 cursor-pointer">
+                                              <input type="checkbox" class="form-checkbox h-4 w-4 text-coral-600 rounded mr-2">
+                                                <span class="text-sm">Spicy</span>
+                                            </label>
+                                            <label class="flex items-center px-2 py-2 hover:bg-gray-100 cursor-pointer">
+                                                <input type="checkbox" class="form-checkbox h-4 w-4 text-coral-600 rounded mr-2">
+                                                <span class="text-sm">Sweet</span>
+                                            </label>
+                                            <label class="flex items-center px-2 py-2 hover:bg-gray-100 cursor-pointer">
+                                                <input type="checkbox" class="form-checkbox h-4 w-4 text-coral-600 rounded mr-2">
+                                                <span class="text-sm">Sour</span>
+                                            </label>
+                                            <label class="flex items-center px-2 py-2 hover:bg-gray-100 cursor-pointer">
+                                                <input type="checkbox" class="form-checkbox h-4 w-4 text-coral-600 rounded mr-2">
+                                                <span class="text-sm">Dessert</span>
+                                            </label>
+                                            <label class="flex items-center px-2 py-2 hover:bg-gray-100 cursor-pointer">
+                                                <input type="checkbox" class="form-checkbox h-4 w-4 text-coral-600 rounded mr-2">
+                                                <span class="text-sm">Breakfast</span>
+                                            </label>
+                                            <label class="flex items-center px-2 py-2 hover:bg-gray-100 cursor-pointer">
+                                                <input type="checkbox" class="form-checkbox h-4 w-4 text-coral-600 rounded mr-2">
+                                                <span class="text-sm">Lunch</span>
+                                            </label>
+                                            <label class="flex items-center px-2 py-2 hover:bg-gray-100 cursor-pointer">
+                                                <input type="checkbox" class="form-checkbox h-4 w-4 text-coral-600 rounded mr-2">
+                                                <span class="text-sm">Dinner</span>
+                                            </label>
+                                            <label class="flex items-center px-2 py-2 hover:bg-gray-100 cursor-pointer">
+                                                <input type="checkbox" class="form-checkbox h-4 w-4 text-coral-600 rounded mr-2">
+                                                <span class="text-sm">Snack</span>
+                                            </label>
+                                            <label class="flex items-center px-2 py-2 hover:bg-gray-100 cursor-pointer">
+                                                <input type="checkbox" class="form-checkbox h-4 w-4 text-coral-600 rounded mr-2">
+                                                <span class="text-sm">Savory</span>
+                                            </label>
+                                            <label class="flex items-center px-2 py-2 hover:bg-gray-100 cursor-pointer">
+                                                <input type="checkbox" class="form-checkbox h-4 w-4 text-coral-600 rounded mr-2">
+                                                <span class="text-sm">Healthy</span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div id="bakingTimerContainer" class="hidden mt-4">
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Baking Timer</label>
+                                        <div class="flex gap-4">
+                                            <div class="w-1/2 flex items-center gap-2">
+                                                <input type="number" placeholder="Hrs" class="form-input w-20">
+                                                <span>:</span>
+                                                <input type="number" placeholder="Mins" class="form-input w-20">
+                                            </div>
+                                            <div class="w-1/2 flex items-center gap-2">
+                                                <input type="number" placeholder="Temp" class="form-input">
+                                                <span>°C</span>
+                                            </div>    
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="right-form flex-1 flex flex-col h-full">
+                                    <div class="form-group flex-grow">
+                                        <label class="form-label">Instructions</label>
+                                        <textarea class="form-textarea h-full min-h-[330px] max-w-4xl required" placeholder="e.g. 1. Marinate the chicken..." required id="recipeInstructions"></textarea>
+
+                                        <span>para sa header</span>
+                                        <input type="file" id="imageInput" accept="image/*" class="form-input mt-2">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn-submit mt-auto">
+                                Save Recipe
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- viewing recipe modal -->
+                <div id="viewRecipeModal" class="viewRecipe-Modal-Container fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden" onclick="openViewRecipeModal()"> 
+                    <div class="bg-white rounded-lg shadow-xl w-11/12 max-w-4xl p-6 relative">
+                        <button id="closeViewModalBtn" class="absolute top-3 right-3 text-gray-500 hover:text-red-500">
+                            <i class="fa-solid fa-xmark text-xl"></i>
+                        </button>
+
+                        <div class="view-recipe-content">
+                            <h2 class="text-2xl font-bold mb-4 text-gray-800 text-center" id="viewRecipeTitle">Recipe Title</h2>
+
+                            <div class="flex">  
+                                <div class="view-recipe-content-left flex flex-col gap-4 view-recipe-content-side">
+                                    
+                                    <div class="view-recipe-details">
+                                        <h3 class="text-xl font-semibold mb-2">Ingredients:</h3>
+                                        
+                                        <ul id="viewRecipeIngredients" class="mb-4 grid gap-2 grid-cols-2">
+                                            
+                                        </ul>
+                                        
+                                    </div>
+                                </div>
+
+                                <div class="view-recipe-content-right view-recipe-content-side">
+                                    <h3 class="text-xl font-semibold mb-2">Instructions:</h3>
+                                        <p id="viewRecipeInstructions" class="whitespace-pre-wrap">
+                                            <!-- Instructions will be populated here -->
+                                        </p>
+                                        
+                                    
+
+                                    <div id="bake-countdown-timer" class="timer-container hidden">
+    
+                                    <div class="temp-display">
+                                        <i class="fa-solid fa-temperature-half"></i> 
+                                        <span id="viewRecipeTemp">180°C</span>
+                                    </div>
+
+                                    <div class="timer-divider"></div>
+
+                                    <div id="timer">00:00</div>
+                                    
+                                    <button id="timer-btn" class="timer-btn">
+                                        <i class="fa-solid fa-play"></i>
+                                    </button>
+
+                                </div>
+                                
+                                    </div>    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--edit recipe modal-->
+
+                <div id="editRecipeModal" class="editRecipe-Modal-Container fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden"> 
+                    <div class="bg-white rounded-lg shadow-xl w-11/12 max-w-4xl p-6 relative">
+                        <button id="closeEditModalBtn" class="absolute top-3 right-3 text-gray-500 hover:text-red-500">
+                            <i class="fa-solid fa-xmark text-xl"></i>
+                        </button>
+
+                        <h2 class="text-2xl font-bold mb-4 text-gray-800 text-center">Edit Recipe</h2>
+                        
+                        <form id="editRecipeForm" class="recipe-form relative flex flex-col gap-6">
+                            <div class="form-left-right flex-1 flex flex-col gap-4 md:flex-row">
+                                
+                                <div class="left-form flex-1">
+                                    <div class="form-group">
+                                        <label class="form-label">Recipe Name</label>
+                                        <input type="text" id="editRecipeName" class="form-input" placeholder="e.g. Adobo">
+                                    </div>
+
+                                    <div class="form-group ingredients-list"> 
+                                        <label for="editIngredientInput" class="form-label">Ingredient:</label>
+                                        <div class="form-group-input flex gap-2">
+                                            <input 
+                                            type="text" 
+                                            id="editIngredientInput" 
+                                            class="form-input" 
+                                            placeholder="Chicken, Garlic..." 
+                                            >
+                                            <button type="button" id="editAddIngredientBtn" class="addIngredientBtn">Add</button>
+                                        </div>
+                                        
+                                        <div class="ingredient-list mt-2">
+                                            <ul class="ingredient-item" id="editIngredientList">
+                                                </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Type</label>
+                                        <div class="select-wrapper" id="editCookingMethodWrapper">
+                                            <select class="form-select" id="editTypeSelect">
+                                                <option value="" disabled selected hidden>Select Cooking Type...</option>
+                                                <option value="bake">Oven Bake</option>
+                                                <option value="fry">Pan Fry</option>
+                                                <option value="stir">Stir Fry</option>
+                                                <option value="boil">Boil</option>
+                                            </select>
+                                            <i class="fa-solid fa-chevron-down select-icon"></i>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Tags</label>
+                                        <button type="button" id="editTagsBtn" class="tags-dropdown-btn">
+                                            <span class="placeholder-text">Select tags...</span>
+                                            <i class="fa-solid fa-chevron-down tiny-icon"></i>
+                                        </button>
+
+                                        <div id="editTag-dropdown-menu" class="hidden absolute z-10 w-64 bg-white border border-gray-300 mt-1 rounded shadow-lg p-2 grid grid-cols-2 gap-2">
+                                            <label class="flex items-center px-2 py-2 hover:bg-gray-100 cursor-pointer">
+                                                <input type="checkbox" class="form-checkbox h-4 w-4 text-coral-600 rounded mr-2">
+                                                <span class="text-sm">Spicy</span>
+                                            </label>
+                                            <label class="flex items-center px-2 py-2 hover:bg-gray-100 cursor-pointer">
+                                                <input type="checkbox" class="form-checkbox h-4 w-4 text-coral-600 rounded mr-2">
+                                                <span class="text-sm">Sweet</span>
+                                            </label>
+                                            <label class="flex items-center px-2 py-2 hover:bg-gray-100 cursor-pointer">
+                                                <input type="checkbox" class="form-checkbox h-4 w-4 text-coral-600 rounded mr-2">
+                                                <span class="text-sm">Sour</span>
+                                            </label>
+                                            <label class="flex items-center px-2 py-2 hover:bg-gray-100 cursor-pointer">
+                                                <input type="checkbox" class="form-checkbox h-4 w-4 text-coral-600 rounded mr-2">
+                                                <span class="text-sm">Dessert</span>
+                                            </label>
+                                            <label class="flex items-center px-2 py-2 hover:bg-gray-100 cursor-pointer">
+                                                <input type="checkbox" class="form-checkbox h-4 w-4 text-coral-600 rounded mr-2">
+                                                <span class="text-sm">Breakfast</span>
+                                            </label>
+                                            <label class="flex items-center px-2 py-2 hover:bg-gray-100 cursor-pointer">
+                                                <input type="checkbox" class="form-checkbox h-4 w-4 text-coral-600 rounded mr-2">
+                                                <span class="text-sm">Lunch</span>
+                                            </label>
+                                            <label class="flex items-center px-2 py-2 hover:bg-gray-100 cursor-pointer">
+                                                <input type="checkbox" class="form-checkbox h-4 w-4 text-coral-600 rounded mr-2">
+                                                <span class="text-sm">Dinner</span>
+                                            </label>
+                                            <label class="flex items-center px-2 py-2 hover:bg-gray-100 cursor-pointer">
+                                                <input type="checkbox" class="form-checkbox h-4 w-4 text-coral-600 rounded mr-2">
+                                                <span class="text-sm">Snack</span>
+                                            </label>
+                                            <label class="flex items-center px-2 py-2 hover:bg-gray-100 cursor-pointer">
+                                                <input type="checkbox" class="form-checkbox h-4 w-4 text-coral-600 rounded mr-2">
+                                                <span class="text-sm">Savory</span>
+                                            </label>
+                                            <label class="flex items-center px-2 py-2 hover:bg-gray-100 cursor-pointer">
+                                                <input type="checkbox" class="form-checkbox h-4 w-4 text-coral-600 rounded mr-2">
+                                                <span class="text-sm">Healthy</span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div id="editBakingTimerContainer" class="hidden mt-4">
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Baking Timer</label>
+                                        <div class="flex gap-4">
+                                            <div class="w-1/2 flex items-center gap-2">
+                                                <input type="number" id="editBakeHrs" placeholder="Hrs" class="form-input w-20">
+                                                <span>:</span>
+                                                <input type="number" id="editBakeMins" placeholder="Mins" class="form-input w-20">
+                                            </div>
+                                            <div class="w-1/2 flex items-center gap-2">
+                                                <input type="number" id="editBakeTemp" placeholder="Temp" class="form-input">
+                                                <span>°C</span>
+                                            </div>    
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="right-form flex-1 flex flex-col h-full">
+                                    <div class="form-group flex-grow">
+                                        <label class="form-label">Instructions</label>
+                                        <textarea id="editInstructions" class="form-textarea h-full min-h-[330px] max-w-4xl required" placeholder="e.g. 1. Marinate the chicken..." required></textarea>
+
+                                        <div class="mt-2">
+                                            <span class="text-sm text-gray-500">Recipe Image (Header)</span>
+                                            <input type="file" id="editImageInput" accept="image/*" class="form-input mt-1">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-3 mt-auto">
+                                <button type="submit" class="btn-submit flex-1">
+                                    Update Recipe
+                                </button>
+                                <button type="button" id="deleteRecipeBtn" class="btn-submit flex-1 bg-red-600 hover:bg-red-700">
+                                    Delete
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+    </body>
+</html>
